@@ -1,0 +1,686 @@
+/* ================================================================
+   BangBeliDM Workspace — Pro Admin Theme v2
+   Design System: Tech SaaS / Data-Dense Dark UI
+   Palette: Slate-950 bg · Indigo-600 primary · Violet-500 accent
+   Typography: Inter (Filament built-in)
+   Radius: 12px cards · 8px inputs/buttons · 6px badges
+   ================================================================ */
+
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+    /* Surfaces */
+    --s0: #090D16;          /* page bg */
+    --s1: #0D1117;          /* sidebar */
+    --s2: #111827;          /* card / table */
+    --s3: #1E293B;          /* card hover / row hover */
+    --s4: #273347;          /* active pill bg */
+
+    /* Borders */
+    --b0: rgba(148,163,184,0.08);   /* resting */
+    --b1: rgba(148,163,184,0.16);   /* hover */
+    --b2: rgba(99,102,241,0.45);    /* focus */
+
+    /* Brand */
+    --primary:   #6366F1;
+    --primary-d: #4F46E5;
+    --accent:    #8B5CF6;
+    --glow:      rgba(99,102,241,0.18);
+
+    /* Text */
+    --t0: #F1F5F9;           /* heading */
+    --t1: #CBD5E1;           /* body */
+    --t2: #64748B;           /* muted */
+    --t3: #334155;           /* disabled */
+
+    /* Semantic */
+    --green:  #10B981;
+    --yellow: #F59E0B;
+    --red:    #EF4444;
+    --blue:   #3B82F6;
+    --cyan:   #06B6D4;
+}
+
+/* ── Base / page ───────────────────────────────────────────── */
+html, body, .fi-body, .fi-layout, .fi-main {
+    background-color: var(--s0) !important;
+    color: var(--t1) !important;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.fi-sidebar {
+    background-color: var(--s1) !important;
+    border-right: 1px solid var(--b0) !important;
+    box-shadow: 4px 0 32px rgba(0,0,0,0.4) !important;
+}
+
+.fi-sidebar-header {
+    padding: 1.125rem 1rem !important;
+    border-bottom: 1px solid var(--b0) !important;
+    background: linear-gradient(135deg, rgba(99,102,241,0.06), transparent) !important;
+}
+
+/* Brand name gradient */
+.fi-brand-name {
+    font-weight: 800 !important;
+    font-size: 0.9375rem !important;
+    letter-spacing: -0.03em !important;
+    background: linear-gradient(135deg, #A5B4FC 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.fi-sidebar-nav {
+    padding: 0.625rem 0.5rem !important;
+    gap: 1px !important;
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--t3) !important;
+    padding: 0.875rem 0.875rem 0.25rem !important;
+    margin-top: 0.25rem !important;
+}
+
+.fi-sidebar-item-button {
+    border-radius: 0.5rem !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    color: var(--t2) !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 120ms ease !important;
+    margin-bottom: 1px !important;
+}
+
+.fi-sidebar-item-button:hover {
+    background: rgba(99,102,241,0.08) !important;
+    color: var(--t0) !important;
+}
+
+.fi-sidebar-item-button[aria-current="page"],
+.fi-sidebar-item-button.fi-active {
+    background: rgba(99,102,241,0.15) !important;
+    color: #fff !important;
+    box-shadow: inset 0 0 0 1px rgba(99,102,241,0.35) !important;
+}
+
+.fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon,
+.fi-sidebar-item-button.fi-active .fi-sidebar-item-icon {
+    color: #A5B4FC !important;
+}
+
+.fi-sidebar-item-icon {
+    color: var(--t3) !important;
+    width: 1rem !important;
+    height: 1rem !important;
+    flex-shrink: 0 !important;
+}
+
+/* ── Topbar ────────────────────────────────────────────────── */
+.fi-topbar {
+    background: rgba(9,13,22,0.85) !important;
+    border-bottom: 1px solid var(--b0) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    box-shadow: 0 1px 0 var(--b0) !important;
+}
+
+/* ── Main content ──────────────────────────────────────────── */
+.fi-main { background-color: var(--s0) !important; }
+
+.fi-main-ctn {
+    padding: 1.75rem 2rem !important;
+    max-width: 100% !important;
+}
+
+/* ── Page header ───────────────────────────────────────────── */
+.fi-page-header { margin-bottom: 1.5rem !important; }
+
+.fi-page-heading {
+    font-size: 1.375rem !important;
+    font-weight: 700 !important;
+    color: var(--t0) !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.2 !important;
+}
+
+.fi-breadcrumbs,
+.fi-breadcrumbs-item {
+    font-size: 0.75rem !important;
+    color: var(--t2) !important;
+}
+
+/* ── Widget / Stats cards ──────────────────────────────────── */
+/* Let Filament handle grid via $columns property in PHP widgets */
+
+.fi-wi-stats-overview-stat {
+    background: var(--s2) !important;
+    border: 1px solid var(--b0) !important;
+    border-radius: 0.875rem !important;
+    padding: 1.25rem 1.375rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.2) !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
+    position: relative !important;
+    overflow: hidden !important;
+    min-height: 110px !important;
+}
+
+.fi-wi-stats-overview-stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    opacity: 0;
+    transition: opacity 180ms;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    border-color: var(--b1) !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px var(--b1) !important;
+    transform: translateY(-2px) !important;
+}
+
+.fi-wi-stats-overview-stat:hover::before { opacity: 1; }
+
+/* Label (UPPERCASE small) */
+.fi-wi-stats-overview-stat-label {
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--t2) !important;
+    margin-bottom: 0.5rem !important;
+    display: block !important;
+}
+
+/* Value (big bold) */
+.fi-wi-stats-overview-stat-value {
+    font-size: 1.75rem !important;
+    font-weight: 800 !important;
+    color: var(--t0) !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Description row */
+.fi-wi-stats-overview-stat-description {
+    font-size: 0.72rem !important;
+    color: var(--t2) !important;
+    margin-top: 0.5rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
+}
+
+/* color-coded description icons */
+.fi-wi-stats-overview-stat-description-icon {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+    flex-shrink: 0 !important;
+}
+
+/* ── Sections / Cards ──────────────────────────────────────── */
+.fi-section {
+    background: var(--s2) !important;
+    border: 1px solid var(--b0) !important;
+    border-radius: 0.875rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important;
+    overflow: hidden !important;
+}
+
+.fi-section-header {
+    padding: 0.875rem 1.25rem !important;
+    border-bottom: 1px solid var(--b0) !important;
+    background: rgba(255,255,255,0.015) !important;
+}
+
+.fi-section-header-heading {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: var(--t0) !important;
+    letter-spacing: -0.01em !important;
+}
+
+.fi-section-content { padding: 1.25rem !important; }
+
+/* ── Tables ────────────────────────────────────────────────── */
+.fi-ta {
+    background: var(--s2) !important;
+    border: 1px solid var(--b0) !important;
+    border-radius: 0.875rem !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important;
+}
+
+/* Toolbar */
+.fi-ta-header-toolbar {
+    background: var(--s2) !important;
+    border-bottom: 1px solid var(--b0) !important;
+    padding: 0.875rem 1.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+}
+
+/* Sticky header */
+.fi-ta-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.fi-ta-thead {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    background: var(--s2) !important;
+}
+
+.fi-ta-thead-th {
+    background: rgba(30,41,59,0.95) !important;
+    color: var(--t2) !important;
+    font-size: 0.66rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid var(--b1) !important;
+    white-space: nowrap !important;
+}
+
+/* Right-align numeric header cells */
+.fi-ta-thead-th:has([data-column="harga_jual"]),
+.fi-ta-thead-th:has([data-column="keuntungan"]),
+.fi-ta-thead-th:has([data-column="harga_provider"]),
+.fi-ta-thead-th:has([data-column="harga_basic"]),
+.fi-ta-thead-th:has([data-column="harga_gold"]),
+.fi-ta-thead-th:has([data-column="harga_platinum"]) {
+    text-align: right !important;
+}
+
+/* Table rows */
+.fi-ta-row {
+    border-bottom: 1px solid var(--b0) !important;
+    transition: background 100ms ease !important;
+}
+
+.fi-ta-row:last-child { border-bottom: none !important; }
+
+/* Striped rows */
+.fi-ta-row:nth-child(even) .fi-ta-cell {
+    background: rgba(255,255,255,0.012) !important;
+}
+
+.fi-ta-row:hover .fi-ta-cell {
+    background: rgba(99,102,241,0.06) !important;
+}
+
+/* Cells */
+.fi-ta-cell {
+    color: var(--t1) !important;
+    font-size: 0.8125rem !important;
+    padding: 0.875rem 1rem !important;
+    border: none !important;
+    background: transparent !important;
+    vertical-align: middle !important;
+}
+
+/* Money columns: monospace + right-align */
+.fi-ta-cell:has(.fi-ta-col-harga_jual),
+.fi-ta-cell:has(.fi-ta-col-keuntungan),
+.fi-ta-cell:has(.fi-ta-col-harga_provider),
+.fi-ta-cell:has(.fi-ta-col-harga_basic),
+.fi-ta-cell:has(.fi-ta-col-harga_gold) {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace !important;
+    font-size: 0.78rem !important;
+    text-align: right !important;
+    color: var(--t0) !important;
+}
+
+/* Pagination */
+.fi-pagination {
+    border-top: 1px solid var(--b0) !important;
+    padding: 0.75rem 1.25rem !important;
+    background: var(--s2) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.fi-pagination-info { font-size: 0.75rem !important; color: var(--t2) !important; }
+
+/* ── Badges ────────────────────────────────────────────────── */
+.fi-badge {
+    border-radius: 9999px !important;
+    font-size: 0.62rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.07em !important;
+    text-transform: uppercase !important;
+    padding: 0.2rem 0.55rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
+}
+
+/* Soft badge overrides (pill look) */
+.fi-badge-color-success { background: rgba(16,185,129,0.12) !important; color: #34D399 !important; border: 1px solid rgba(16,185,129,0.25) !important; }
+.fi-badge-color-danger  { background: rgba(239,68,68,0.12) !important;  color: #F87171 !important; border: 1px solid rgba(239,68,68,0.25) !important; }
+.fi-badge-color-warning { background: rgba(245,158,11,0.12) !important; color: #FCD34D !important; border: 1px solid rgba(245,158,11,0.25) !important; }
+.fi-badge-color-info    { background: rgba(59,130,246,0.12) !important;  color: #93C5FD !important; border: 1px solid rgba(59,130,246,0.25) !important; }
+.fi-badge-color-primary { background: rgba(99,102,241,0.12) !important; color: #A5B4FC !important; border: 1px solid rgba(99,102,241,0.25) !important; }
+.fi-badge-color-gray    { background: rgba(100,116,139,0.12) !important; color: #94A3B8 !important; border: 1px solid rgba(100,116,139,0.2) !important; }
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.fi-btn {
+    border-radius: 0.5rem !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    transition: all 150ms ease !important;
+    cursor: pointer !important;
+}
+
+.fi-btn-color-primary.fi-btn-style-filled {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+}
+
+.fi-btn-color-primary.fi-btn-style-filled:hover {
+    opacity: 0.9 !important;
+    box-shadow: 0 0 0 3px var(--glow), 0 4px 12px rgba(99,102,241,0.4) !important;
+    transform: translateY(-1px) !important;
+}
+
+.fi-btn-color-gray.fi-btn-style-filled {
+    background: var(--s3) !important;
+    border: 1px solid var(--b0) !important;
+    color: var(--t1) !important;
+}
+
+.fi-btn-color-gray.fi-btn-style-filled:hover {
+    background: var(--s4) !important;
+    border-color: var(--b1) !important;
+    color: var(--t0) !important;
+}
+
+.fi-btn-color-danger.fi-btn-style-filled {
+    background: rgba(239,68,68,0.15) !important;
+    border: 1px solid rgba(239,68,68,0.3) !important;
+    color: #F87171 !important;
+}
+
+/* Outline variant */
+.fi-btn-style-outlined {
+    background: transparent !important;
+    border: 1px solid var(--b1) !important;
+    color: var(--t1) !important;
+}
+.fi-btn-style-outlined:hover {
+    background: rgba(255,255,255,0.04) !important;
+    border-color: var(--b2) !important;
+    color: var(--t0) !important;
+}
+
+/* ── Forms ─────────────────────────────────────────────────── */
+/* Field label */
+.fi-fo-field-wrp-label label {
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    color: var(--t2) !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0.375rem !important;
+    display: block !important;
+}
+
+/* Input */
+.fi-input {
+    background: rgba(15,23,42,0.6) !important;
+    border: 1px solid var(--b0) !important;
+    color: var(--t0) !important;
+    border-radius: 0.5rem !important;
+    font-size: 0.875rem !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: border-color 150ms, box-shadow 150ms !important;
+    width: 100% !important;
+}
+
+.fi-input:hover { border-color: var(--b1) !important; }
+
+.fi-input:focus,
+.fi-input:focus-visible {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.2) !important;
+    outline: none !important;
+}
+
+.fi-input::placeholder { color: var(--t3) !important; }
+
+/* Input prefix/suffix (e.g. "+62", "@") */
+.fi-input-wrapper-prefix,
+.fi-input-wrapper-suffix {
+    background: rgba(255,255,255,0.04) !important;
+    border: 1px solid var(--b0) !important;
+    color: var(--t2) !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    padding: 0.5rem 0.75rem !important;
+}
+
+.fi-input-wrapper-prefix { border-right: none !important; border-radius: 0.5rem 0 0 0.5rem !important; }
+.fi-input-wrapper-suffix { border-left: none !important; border-radius: 0 0.5rem 0.5rem 0 !important; }
+
+/* Toggle switch */
+.fi-toggle-button {
+    border-radius: 9999px !important;
+    transition: background 200ms !important;
+}
+
+/* File upload */
+.fi-fo-file-upload {
+    border: 2px dashed var(--b1) !important;
+    border-radius: 0.75rem !important;
+    background: rgba(255,255,255,0.02) !important;
+    transition: border-color 150ms, background 150ms !important;
+    padding: 1.25rem !important;
+}
+
+.fi-fo-file-upload:hover {
+    border-color: var(--primary) !important;
+    background: rgba(99,102,241,0.04) !important;
+}
+
+/* Tabs */
+.fi-tabs {
+    border-bottom: 1px solid var(--b0) !important;
+    gap: 0 !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.fi-tabs-tab {
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    color: var(--t2) !important;
+    padding: 0.625rem 1rem !important;
+    border-bottom: 2px solid transparent !important;
+    transition: color 150ms, border-color 150ms !important;
+    margin-bottom: -1px !important;
+    gap: 0.375rem !important;
+}
+
+.fi-tabs-tab:hover { color: var(--t0) !important; }
+
+.fi-tabs-tab[aria-selected="true"],
+.fi-tabs-tab.fi-active {
+    color: #A5B4FC !important;
+    border-bottom-color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+
+/* ── Dropdowns ─────────────────────────────────────────────── */
+.fi-dropdown-list {
+    background: #1A2332 !important;
+    border: 1px solid var(--b1) !important;
+    border-radius: 0.625rem !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05) !important;
+    overflow: hidden !important;
+    padding: 0.25rem !important;
+}
+
+.fi-dropdown-list-item-button {
+    font-size: 0.8125rem !important;
+    color: var(--t1) !important;
+    border-radius: 0.375rem !important;
+    padding: 0.45rem 0.625rem !important;
+    transition: background 100ms !important;
+    width: 100% !important;
+}
+
+.fi-dropdown-list-item-button:hover {
+    background: rgba(99,102,241,0.12) !important;
+    color: var(--t0) !important;
+}
+
+/* ── Modals ────────────────────────────────────────────────── */
+.fi-modal-window {
+    background: #141E30 !important;
+    border: 1px solid var(--b1) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.7) !important;
+}
+
+.fi-modal-header {
+    border-bottom: 1px solid var(--b0) !important;
+    padding: 1.125rem 1.5rem !important;
+    background: rgba(255,255,255,0.015) !important;
+}
+
+.fi-modal-heading {
+    font-size: 0.9375rem !important;
+    font-weight: 700 !important;
+    color: var(--t0) !important;
+    letter-spacing: -0.02em !important;
+}
+
+.fi-modal-content { padding: 1.25rem 1.5rem !important; }
+
+.fi-modal-footer {
+    border-top: 1px solid var(--b0) !important;
+    padding: 1rem 1.5rem !important;
+    background: rgba(255,255,255,0.01) !important;
+}
+
+/* ── Notifications ─────────────────────────────────────────── */
+.fi-no-notification {
+    background: #141E30 !important;
+    border: 1px solid var(--b1) !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+
+.fi-no-notification-title {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: var(--t0) !important;
+}
+
+.fi-no-notification-body {
+    font-size: 0.8rem !important;
+    color: var(--t2) !important;
+}
+
+/* ── Login page ────────────────────────────────────────────── */
+.fi-simple-layout {
+    background: var(--s0) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    min-height: 100vh !important;
+}
+
+.fi-simple-layout::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 70% 60% at 15% 25%, rgba(99,102,241,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 85% 75%, rgba(139,92,246,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 35% at 50% 50%, rgba(6,182,212,0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.fi-simple-main {
+    background: rgba(17,24,39,0.85) !important;
+    border: 1px solid var(--b1) !important;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04) !important;
+    padding: 2rem !important;
+    backdrop-filter: blur(20px) !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Search input ──────────────────────────────────────────── */
+.fi-ta-search-input {
+    background: rgba(255,255,255,0.04) !important;
+    border: 1px solid var(--b0) !important;
+    border-radius: 0.5rem !important;
+    color: var(--t0) !important;
+    font-size: 0.8125rem !important;
+    padding: 0.4rem 0.75rem !important;
+    transition: border-color 150ms, box-shadow 150ms !important;
+}
+
+.fi-ta-search-input:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.15) !important;
+    outline: none !important;
+}
+
+/* ── Table wrapper scrollable with elegant scrollbar ───────── */
+.fi-ta-wrap {
+    overflow-x: auto !important;
+}
+
+/* ── Scrollbars ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(148,163,184,0.15);
+    border-radius: 4px;
+    transition: background 150ms;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.3); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ── Misc ──────────────────────────────────────────────────── */
+/* Dividers */
+hr, .fi-hr { border-color: var(--b0) !important; }
+
+/* Avatar / image col */
+.fi-ta-col-avatar img,
+.fi-ta-col-logo img {
+    border-radius: 9999px !important;
+    border: 2px solid var(--b1) !important;
+    object-fit: cover !important;
+}
+
+/* Focus ring global override */
+*:focus-visible {
+    outline: 2px solid rgba(99,102,241,0.6) !important;
+    outline-offset: 2px !important;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

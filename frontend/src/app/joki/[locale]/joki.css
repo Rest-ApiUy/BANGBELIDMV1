@@ -1,0 +1,1064 @@
+/* ============================================================
+   JOKI MCGG — Custom Stylesheet
+   McGogoy Magic Wizard Theme: Royal Purple #7C5DFA, Gold #F59E0B, Midnight Violet #0C0919
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --mcgg-purple: #7C5DFA;
+  --mcgg-purple-light: #9D85FC;
+  --mcgg-purple-dark: #5B3CC4;
+
+  /* Aliasing primary colors to Magic Purple */
+  --mcgg-orange: var(--mcgg-purple);
+  --mcgg-orange-light: var(--mcgg-purple-light);
+  --mcgg-orange-dark: var(--mcgg-purple-dark);
+
+  /* Gold accents from Wizard Crown & Chess Piece */
+  --mcgg-gold: #F59E0B;
+  --mcgg-gold-light: #FBBF24;
+  --mcgg-gold-dark: #D97706;
+
+  /* Midnight Dark Violet Palette */
+  --mcgg-dark: #0C0919;
+  --mcgg-dark-2: #141026;
+  --mcgg-dark-3: #1E173B;
+  --mcgg-dark-4: #292050;
+  --mcgg-gray: #71717A;
+  --mcgg-gray-light: #A1A1AA;
+  --mcgg-white: #F8FAFC;
+  --font-gaming: 'Rajdhani', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.joki-body {
+  background: var(--mcgg-dark);
+  color: var(--mcgg-white);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* === M1: Jembatan token DaisyUI → palet McGogoy ===
+     Tanpa ini, utility bg-base-100 / border-base-200 / ring-primary
+     memakai tema default DaisyUI (base-100 = putih, primary = cyan)
+     yang bentrok dengan tema midnight violet halaman joki.
+     Di-scope ke .joki-body agar halaman utama BangBeliDM tidak terdampak. */
+  --color-base-100: var(--mcgg-dark-3);
+  --color-base-200: var(--mcgg-dark-4);
+  --color-base-300: var(--mcgg-dark-2);
+  --color-base-content: var(--mcgg-white);
+  --color-primary: var(--mcgg-purple);
+  --color-primary-content: #ffffff;
+}
+
+/* ---- Navbar ---- */
+.joki-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(12, 9, 25, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(124, 93, 250, 0.25);
+}
+
+/* Baris utama navbar: brand kiri | tautan tengah | kanan (back + akun).
+   `gap` memberi jarak konsisten; `min-width:0` mencegah overflow teks. */
+.joki-navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.joki-navbar-brand {
+  font-family: var(--font-gaming);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--mcgg-purple);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.joki-navbar-brand span { color: var(--mcgg-white); }
+
+/* Tautan utama (desktop): rata tengah, fleksibel, bisa mengecil */
+.joki-navbar-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+/* Blok kanan: tombol "← BangBeliDM" + akun/login — selalu tampil */
+.joki-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.joki-navbar a {
+  color: var(--mcgg-gray-light);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.joki-navbar a:hover { color: var(--mcgg-purple-light); }
+
+/* ---- Nav link (rapi: aktif dapat underline + warna) ---- */
+.joki-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--mcgg-gray-light);
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+.joki-nav-link-icon { font-size: 0.95rem; line-height: 1; }
+
+/* Tombol logout di panel mobile */
+.joki-nav-logout {
+  background: none;
+  border: none;
+  border-bottom: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: #FCA5A5;
+}
+.joki-nav-logout:hover { color: #FECACA; }
+.joki-nav-link:hover { color: var(--mcgg-purple-light); }
+.joki-nav-link.active {
+  color: var(--mcgg-purple-light);
+  font-weight: 600;
+  border-bottom-color: var(--mcgg-purple-light);
+}
+
+/* ---- Separator ---- */
+.joki-nav-separator {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.12);
+  margin: 0 0.25rem;
+  flex-shrink: 0;
+}
+
+/* ---- Tombol "← BangBeliDM" ---- */
+.joki-nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: rgba(161,161,170,0.75);
+  font-size: 0.82rem;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 0.25rem 0.75rem;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.joki-nav-back:hover {
+  border-color: var(--mcgg-purple-light);
+  color: var(--mcgg-purple-light);
+  background: rgba(124,93,250,0.08);
+}
+
+/* ---- Tombol Login ---- */
+.joki-nav-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--mcgg-purple);
+  color: white;
+  border-radius: 20px;
+  padding: 0.35rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(124,93,250,0.35);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.joki-nav-login:hover {
+  background: var(--mcgg-purple-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(124,93,250,0.45);
+}
+
+/* ---- Avatar + dropdown user ---- */
+.joki-nav-user { position: relative; }
+.joki-nav-avatar-skeleton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  animation: pulse 1.5s infinite;
+}
+.joki-nav-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(124,93,250,0.12);
+  border: 1px solid rgba(124,93,250,0.3);
+  border-radius: 100px;
+  padding: 0.3rem 0.75rem 0.3rem 0.4rem;
+  cursor: pointer;
+  color: var(--mcgg-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.joki-nav-user-btn:hover {
+  background: rgba(124,93,250,0.2);
+  border-color: rgba(124,93,250,0.5);
+}
+.joki-nav-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mcgg-purple), var(--mcgg-purple-dark));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(124,93,250,0.4);
+  flex-shrink: 0;
+}
+.joki-nav-avatar.lg {
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  box-shadow: 0 0 12px rgba(124,93,250,0.4);
+}
+.joki-nav-user-name {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.joki-nav-caret { transition: transform 0.2s; }
+.joki-nav-caret.open { transform: rotate(180deg); }
+
+.joki-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  background: var(--mcgg-dark-3);
+  border: 1px solid rgba(124,93,250,0.25);
+  border-radius: 14px;
+  padding: 0.5rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  z-index: 300;
+  animation: fadeInDown 0.18s ease;
+}
+.joki-nav-dropdown-head {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.joki-nav-dropdown-id { min-width: 0; display: flex; flex-direction: column; }
+.joki-nav-dropdown-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mcgg-white);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.joki-nav-dropdown-email {
+  font-size: 0.72rem;
+  color: var(--mcgg-gray);
+  margin-top: 0.1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.joki-nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--mcgg-gray-light);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+}
+.joki-nav-dropdown-item:hover {
+  background: rgba(124,93,250,0.12);
+  color: var(--mcgg-white);
+}
+.joki-nav-dropdown-item.danger {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  color: #FCA5A5;
+  font-family: inherit;
+}
+.joki-nav-dropdown-item.danger:hover {
+  background: rgba(239,68,68,0.12);
+  color: #FECACA;
+}
+.joki-nav-dropdown-sep {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+}
+
+/* ---- Panel menu mobile (.joki-nav-mobile) ----
+   Terpisah dari .joki-navbar-links (punya desktop) supaya struktur navbar
+   desktop tetap rapi: brand | tautan | kanan. */
+.joki-nav-mobile { display: none; }
+
+/* ---- Overlay menu mobile ---- */
+.joki-nav-overlay {
+  position: fixed;
+  inset: 64px 0 0 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+
+/* ---- Hero ---- */
+.joki-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 2rem 4rem;
+  text-align: center;
+}
+
+.joki-hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(124,93,250,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(245,158,11,0.1) 0%, transparent 60%),
+    var(--mcgg-dark);
+}
+
+.joki-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124,93,250,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,93,250,0.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.joki-hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+.joki-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(124,93,250,0.18);
+  border: 1px solid rgba(124,93,250,0.35);
+  border-radius: 100px;
+  padding: 0.35rem 1rem;
+  font-size: 0.8rem;
+  color: var(--mcgg-purple-light);
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.6s ease;
+}
+
+.joki-hero h1 {
+  font-family: var(--font-gaming);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.7s ease;
+}
+
+.joki-hero h1 .accent { color: var(--mcgg-purple-light); }
+
+.joki-hero p {
+  font-size: 1.1rem;
+  color: var(--mcgg-gray-light);
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  animation: fadeInUp 0.8s ease;
+}
+
+.joki-hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.9s ease;
+}
+
+/* ---- Buttons ---- */
+.btn-mcgg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-mcgg-primary {
+  background: linear-gradient(135deg, var(--mcgg-purple), var(--mcgg-purple-dark));
+  color: white;
+  box-shadow: 0 4px 20px rgba(124,93,250,0.4);
+}
+
+.btn-mcgg-primary:hover {
+  background: linear-gradient(135deg, var(--mcgg-purple-light), var(--mcgg-purple));
+  box-shadow: 0 8px 30px rgba(124,93,250,0.5);
+  transform: translateY(-3px);
+}
+
+.btn-mcgg-outline {
+  background: transparent;
+  color: var(--mcgg-white);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-mcgg-outline:hover {
+  border-color: var(--mcgg-purple-light);
+  color: var(--mcgg-purple-light);
+  transform: translateY(-2px);
+}
+
+/* ---- Stats Bar ---- */
+.joki-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2rem 2rem;
+  background: var(--mcgg-dark-2);
+  border-top: 1px solid rgba(124,93,250,0.15);
+  border-bottom: 1px solid rgba(124,93,250,0.15);
+  flex-wrap: wrap;
+}
+
+.joki-stat { text-align: center; }
+.joki-stat-value {
+  font-family: var(--font-gaming);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--mcgg-gold);
+}
+.joki-stat-label {
+  font-size: 0.8rem;
+  color: var(--mcgg-gray-light);
+  margin-top: 0.2rem;
+}
+
+/* ---- Section ---- */
+.joki-section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.joki-content-section {
+  padding: 5rem 2rem;
+}
+.joki-content-section-alt { background: var(--mcgg-dark-2); }
+.joki-content-section-main { background: var(--mcgg-dark); }
+.joki-cta-section { text-align: center; }
+
+.joki-section-title {
+  font-family: var(--font-gaming);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.joki-section-sub {
+  text-align: center;
+  color: var(--mcgg-gray-light);
+  margin-bottom: 3rem;
+  font-size: 1rem;
+}
+
+/* ---- Paket Cards ---- */
+.joki-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.joki-package-card {
+  background: var(--mcgg-dark-3);
+  border: 1px solid rgba(124,93,250,0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.joki-package-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mcgg-purple), var(--mcgg-gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.joki-package-card:hover {
+  border-color: rgba(124,93,250,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(124,93,250,0.2);
+}
+
+.joki-package-card:hover::before { opacity: 1; }
+
+.joki-pkg-badge {
+  display: inline-block;
+  background: rgba(124,93,250,0.18);
+  color: var(--mcgg-purple-light);
+  border: 1px solid rgba(124,93,250,0.35);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.joki-pkg-name {
+  font-family: var(--font-gaming);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--mcgg-white);
+  margin-bottom: 0.5rem;
+}
+
+.joki-pkg-desc {
+  font-size: 0.85rem;
+  color: var(--mcgg-gray-light);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.joki-pkg-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--mcgg-gold);
+  margin-bottom: 1rem;
+}
+
+.joki-pkg-estimasi {
+  font-size: 0.8rem;
+  color: var(--mcgg-gray);
+  margin-bottom: 1.5rem;
+}
+
+.joki-pkg-price {
+  font-family: var(--font-gaming);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--mcgg-gold);
+  margin-bottom: 1rem;
+}
+
+.joki-pkg-price small {
+  font-size: 0.9rem;
+  color: var(--mcgg-gray-light);
+  font-weight: 400;
+  font-family: var(--font-body);
+}
+
+/* ---- How It Works ---- */
+.joki-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.joki-step {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.joki-step-num {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--mcgg-purple), var(--mcgg-purple-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-gaming);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 20px rgba(124,93,250,0.4);
+}
+
+.joki-step h3 {
+  font-family: var(--font-gaming);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.joki-step p { font-size: 0.85rem; color: var(--mcgg-gray-light); line-height: 1.6; }
+
+/* ---- Footer ---- */
+.joki-footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--mcgg-dark-2);
+  border-top: 1px solid rgba(124,93,250,0.15);
+  color: var(--mcgg-gray);
+  font-size: 0.85rem;
+}
+
+.joki-footer a {
+  color: var(--mcgg-purple-light);
+  text-decoration: none;
+}
+
+.joki-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+}
+
+.joki-api-error {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 auto 1.5rem;
+  max-width: 680px;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #fecaca;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.joki-package-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.joki-package-tab {
+  position: relative;
+  padding: 0.7rem 1.25rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--mcgg-gray-light);
+  font: 600 0.9rem var(--font-body);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.joki-package-tab span { color: var(--mcgg-gray); font-weight: 500; }
+.joki-package-tab:hover,
+.joki-package-tab.active { color: var(--mcgg-white); }
+.joki-package-tab.active { text-shadow: 0 0 16px rgba(157,133,252,0.55); }
+.joki-package-tab.active::after {
+  content: '';
+  position: absolute;
+  right: 0.75rem;
+  bottom: -1px;
+  left: 0.75rem;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--mcgg-purple-light);
+  box-shadow: 0 0 14px rgba(157,133,252,0.8);
+}
+
+.joki-mobile-menu-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.55rem;
+  color: var(--mcgg-gray-light);
+}
+.joki-mobile-menu-button.is-open { color: var(--mcgg-purple-light); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   M1 Polish — Helper Kelas Tailwind/DaisyUI
+   Dipakai bersama utility Tailwind di file .tsx
+   ============================================================ */
+
+/* M1 #1: Card pembungkus form/tabel */
+.joki-card {
+  background-color: var(--color-base-100);
+  border: 1px solid var(--color-base-200);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* M1 #3: Input modern — rounded-xl (12px) + focus ring */
+.joki-input {
+  width: 100%;
+  background: var(--mcgg-dark-4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--mcgg-white);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* Ring fokus = setara Tailwind `focus:ring-2 focus:ring-primary/50`.
+   joki.css TIDAK ber-@layer, jadi aturan ini menang atas @layer utilities
+   Tailwind — karena itu nilai ring-nya ditulis eksplisit di sini. */
+.joki-input:focus,
+.joki-form-input:focus {
+  border-color: var(--mcgg-purple-light);
+  box-shadow: 0 0 0 2px rgba(124, 93, 250, 0.5);
+}
+.joki-input::placeholder { color: var(--mcgg-gray); }
+
+/* M1 #5: CTA gradient + hover lift */
+.joki-cta {
+  background-image: linear-gradient(135deg, var(--mcgg-purple), var(--mcgg-purple-dark));
+  color: #fff;
+  border: none;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.joki-cta:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 10px 30px rgba(124, 93, 250, 0.45);
+}
+
+/* M1 #4: Tabel zebra — dipakai bersama .table-zebra + tr.row-hover (DaisyUI v5) */
+.joki-table thead th {
+  color: var(--mcgg-gray-light);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.joki-table tbody td { color: var(--mcgg-gray-light); }
+
+/* ---- Form Order (M1: Soft Card + Shadow) ---- */
+.joki-form-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--mcgg-dark-3);
+  border: 1px solid rgba(124,93,250,0.2);
+  border-radius: 20px;
+  /* M1: Card mengambang dengan soft shadow */
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(124,93,250,0.08), 0 0 40px rgba(124,93,250,0.05);
+}
+
+.joki-form-group { margin-bottom: 1.5rem; }
+.joki-form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(161,161,170,0.9);
+  margin-bottom: 0.5rem;
+}
+
+/* M1: Input modern — rounded-xl + focus ring */
+.joki-form-input {
+  width: 100%;
+  background: var(--mcgg-dark-4);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: var(--mcgg-white);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: var(--font-body);
+}
+
+.joki-form-input:focus {
+  border-color: var(--mcgg-purple-light);
+  box-shadow: 0 0 0 3px rgba(124,93,250,0.15);
+}
+.joki-form-input::placeholder { color: var(--mcgg-gray); }
+
+.joki-form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+/* ---- Status Badge ---- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-pending  { background: rgba(107,114,128,0.2); color: #9CA3AF; }
+.status-proses   { background: rgba(245,158,11,0.2);  color: #FCD34D; }
+.status-sukses   { background: rgba(34,197,94,0.2);   color: #86EFAC; }
+.status-gagal    { background: rgba(239,68,68,0.2);   color: #FCA5A5; }
+.status-unpaid   { background: rgba(239,68,68,0.15);  color: #FCA5A5; }
+.status-paid     { background: rgba(34,197,94,0.15);  color: #86EFAC; }
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-purple {
+  0%, 100% { box-shadow: 0 0 15px rgba(124,93,250,0.3); }
+  50%       { box-shadow: 0 0 30px rgba(124,93,250,0.6); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .joki-navbar-inner { padding: 0 1rem; }
+  .joki-hero { min-height: 720px; padding: 5rem 1rem 3rem; }
+  .joki-hero h1 { font-size: clamp(2.15rem, 11vw, 3.5rem); }
+  .joki-hero p { font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.75rem; }
+  .joki-hero-cta { flex-direction: column; align-items: center; gap: 0.7rem; }
+  .joki-hero-cta .btn-mcgg { width: min(340px, 100%); justify-content: center; }
+  .joki-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem 1rem; }
+  .joki-stat-value { font-size: 1.65rem; }
+  .joki-section { padding: 3rem 1rem; }
+  .joki-content-section { padding: 3rem 1rem; }
+  .joki-section-sub { margin-bottom: 2rem; }
+  .joki-package-tabs { overflow-x: auto; justify-content: flex-start; margin-right: -1rem; margin-left: -1rem; padding: 0 0.5rem; }
+  .joki-package-tab { flex: 0 0 auto; padding-right: 0.8rem; padding-left: 0.8rem; }
+  .joki-form-container { padding: 1.5rem 1rem; }
+}
+
+@media (max-width: 480px) {
+  .joki-footer { padding: 1.5rem 1rem; }
+  .joki-footer-links { gap: 0.65rem; }
+  .joki-package-card { padding: 1.25rem; }
+}
+
+/* Layar sangat kecil: ringkas label tombol back agar navbar tidak penuh */
+@media (max-width: 480px) {
+  .joki-navbar-right { gap: 0.35rem; }
+  .joki-nav-back { padding: 0.25rem 0.55rem; font-size: 0.75rem; }
+  .joki-nav-user-name { display: none; }
+}
+
+/* === Skeleton Pulse Animation === */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* === Hamburger Mobile Menu === */
+.joki-hamburger {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--mcgg-gray-light);
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 110;
+}
+
+.joki-hamburger:hover {
+  border-color: var(--mcgg-purple-light);
+  color: var(--mcgg-purple-light);
+}
+
+/* 3 baris animasi jadi X saat menu terbuka */
+.joki-hamburger-box {
+  display: block;
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+.joki-hamburger-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+}
+.joki-hamburger-bar:nth-child(1) { top: 0; }
+.joki-hamburger-bar:nth-child(2) { top: 5px; }
+.joki-hamburger-bar:nth-child(3) { top: 10px; }
+
+.joki-hamburger.open .joki-hamburger-bar:nth-child(1) {
+  top: 5px;
+  transform: rotate(45deg);
+}
+.joki-hamburger.open .joki-hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+.joki-hamburger.open .joki-hamburger-bar:nth-child(3) {
+  top: 5px;
+  transform: rotate(-45deg);
+}
+
+/* === Floating Particles Animation === */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-30px) translateX(-15px);
+    opacity: 0.7;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+@media (max-width: 900px) {
+  /* Navbar TETEP fixed — jangan diubah jadi relative (bikin layout loncat) */
+  .joki-navbar-inner { padding: 0 1rem; gap: 0.75rem; }
+  .joki-hamburger { display: block; }
+
+  /* Sembunyikan tautan desktop. Blok kanan (.joki-navbar-right) TETAP tampil
+     berisi tombol "← BangBeliDM" + avatar/logout — jadi tombol back selalu
+     bisa diklik tanpa harus membuka hamburger. */
+  .joki-navbar-links { display: none; }
+  .joki-navbar-right { gap: 0.5rem; }
+
+  /* Panel menu mobile */
+  .joki-nav-mobile {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 1rem;
+    background: var(--mcgg-dark-2);
+    border-top: 1px solid rgba(124,93,250,0.2);
+    border-bottom: 1px solid rgba(124,93,250,0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    z-index: 100;
+  }
+  .joki-nav-mobile.open { display: flex; }
+
+  /* Link memanjang penuh & mudah di-tap */
+  .joki-nav-mobile .joki-nav-link {
+    padding: 0.7rem 0.75rem;
+    border-bottom: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    justify-content: flex-start;
+  }
+  .joki-nav-mobile .joki-nav-link:hover,
+  .joki-nav-mobile .joki-nav-link.active {
+    background: rgba(124,93,250,0.12);
+    border-bottom-color: transparent;
+  }
+
+  .joki-nav-mobile .joki-nav-separator {
+    width: 100%;
+    height: 1px;
+    margin: 0.5rem 0;
+  }
+
+  .joki-nav-mobile .joki-nav-back,
+  .joki-nav-mobile .joki-nav-login {
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+  }
+
+  /* Dropdown user di mobile: posisi relatif di bawah tombol */
+  .joki-nav-user { width: 100%; }
+  .joki-nav-user-btn { width: 100%; justify-content: space-between; }
+  .joki-nav-user-name { max-width: none; }
+  .joki-nav-dropdown {
+    position: absolute;
+    right: 0;
+    margin-top: 0.5rem;
+    min-width: 220px;
+    width: auto;
+  }
+}

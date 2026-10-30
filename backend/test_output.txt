@@ -1,0 +1,46 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\Api\ArticleTest
+  ✓ can get active articles                                                                                      4.66s  
+  ✓ can get article detail                                                                                       0.09s  
+
+   PASS  Tests\Feature\Api\GameNicknameTest
+  ✓ can check mlbb nickname                                                                                      0.12s  
+  ✓ returns generic username for other games                                                                     0.06s  
+
+   PASS  Tests\Feature\Api\LeaderboardTest
+  ✓ can get leaderboard                                                                                          0.09s  
+
+   PASS  Tests\Feature\Api\TransactionTest
+  ✓ can check valid transaction                                                                                  0.06s  
+  ✓ cannot check invalid transaction                                                                             0.05s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                                0.10s  
+
+   PASS  Tests\Feature\JokiBugfixTest
+  ✓ package harga serializes as number not string                                                                0.06s  
+  ✓ order total serializes as number                                                                             0.06s  
+  ✓ 200 char password passes validation                                                                          0.09s  
+  ✓ password at validation max roundtrips safely                                                                 0.05s  
+  ✓ overlong password rejected with 422 not 500                                                                  0.05s  
+  ✓ my orders does not n plus one                                                                                0.30s  
+  ✓ my orders returns unread count                                                                               0.08s  
+  ✓ chat forbidden for non owner                                                                                 0.16s  
+  ✓ profil stats are integers                                                                                    0.09s  
+  ✓ stats endpoint shape                                                                                         0.11s  
+  ✓ check order matches only requested invoice                                                                   0.11s  
+  ✓ password joki never exposed                                                                                  0.08s  
+
+   PASS  Tests\Feature\JokiSprintTest
+  ✓ joki stats return real success and review rating                                                             0.09s  
+  ✓ expire command cancels only overdue unpaid orders                                                            0.09s  
+  ✓ joki order can persist checkout url and customer email                                                       0.08s  
+  ✓ btoken refund is atomic and idempotent                                                                       0.30s  
+  ✓ guest email is used as notification backup                                                                   0.07s  
+
+  Tests:    26 passed (92 assertions)
+  Duration: 7.31s
+
